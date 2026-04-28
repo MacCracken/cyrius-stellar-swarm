@@ -1,0 +1,11 @@
+# cyrius-stellar-swarm — main entry point
+# Stdlib auto-included via cyrius.toml
+
+fn main() {
+    alloc_init();
+    println("hello from cyrius-stellar-swarm");
+    return 0;
+}
+
+var r = main();
+syscall(SYS_EXIT, r);

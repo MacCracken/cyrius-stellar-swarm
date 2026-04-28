@@ -1,0 +1,65 @@
+[package]
+name = "cyrius-stellar-swarm"
+version = "${file:VERSION}"
+description = "Stellar Swarm — 2.5D fixed-shooter in Cyrius. Homage to Galaga (Namco, 1981)."
+license = "GPL-3.0-only"
+repository = "https://github.com/MacCracken/cyrius-stellar-swarm"
+language = "cyrius"
+cyrius = "5.6.26"
+
+# cyrius-stellar-swarm is a 2.5D fixed-shooter reimplementation from
+# observation, in Cyrius. Homage to *Galaga* (Namco / Masaya Nakamura
+# era, 1981) — the canonical arcade fixed-shooter that defined the
+# genre's formation-attack + tractor-beam-capture mechanics. Adds
+# Namco to the Cyrius game-library foundational-creator tribute
+# sequence alongside Bushnell / Miyamoto / Carmack / Turmell / Blow
+# / Yu Suzuki / Yoshiki Okamoto.
+#
+# Creative direction:
+#   - 2.5D treatment consistent with library house style: parallax
+#     starfield, depth-tinted enemy formations, tractor beam as
+#     visual showcase, ship tilt on movement, explosion particles
+#     across Z-planes.
+#   - Original ship design (NOT Galaga's triangle + engines), original
+#     alien creature designs (NOT Namco's bees / butterflies / bosses),
+#     original music (NOT Galaga's chiptune theme).
+#   - Lightweight narrative framing (TBD): arcade-reflex-register game
+#     with enough story to give the defender-of-something stakes
+#     without weighing down the pure-play feel.
+#
+# Dep chain:
+#   mabda       — GPU rendering (2.5D parallax + depth-tinted sprites)
+#   kiran       — game engine (input, scene, input-buffer for rapid-fire)
+#   impetus     — physics (bullet collision, enemy-formation movement,
+#                 tractor-beam mechanic)
+#   shravan     — audio (chiptune-era-inspired synth, original compositions)
+#   hisab       — vector / transform math
+#   sankoch     — save-file / high-score compression
+#   sigil       — high-score integrity hash
+
+[build]
+entry = "src/main.cyr"
+output = "build/cyrius-stellar-swarm"
+
+[deps]
+stdlib = [
+    "syscalls",
+    "alloc",
+    "fmt",
+    "io",
+    "fs",
+    "str",
+    "string",
+    "vec",
+    "args",
+    "hashmap",
+    "process",
+    "thread",
+    "fnptr",
+    "chrono",
+    "tagged",
+    "assert",
+    "mabda",
+    "sankoch",
+    "sigil",
+]
